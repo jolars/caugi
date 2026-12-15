@@ -1,7 +1,7 @@
 # Get the skeleton of a graph
 
-The skeleton of a graph is obtained by replacing all directed edges with
-undirected edges.
+The skeleton of a graph is obtained by replacing every edge, of any
+type, with an undirected edge (`---`).
 
 ## Usage
 
@@ -13,7 +13,7 @@ skeleton(cg)
 
 - cg:
 
-  A `caugi` object. Either a DAG or PDAG.
+  A `caugi` object of any class.
 
 ## Value
 
@@ -21,8 +21,9 @@ A `caugi` object representing the skeleton of the graph (UG).
 
 ## Details
 
-This changes the graph from any class to an Undirected Graph (UG), also
-known as a Markov Graph.
+This changes the graph from any class to an Undirected Graph (UG).
+Parallel edges between two nodes become one edge, and self-loops are
+dropped.
 
 ## See also
 
@@ -30,6 +31,8 @@ Other operations:
 [`condition_marginalize()`](https://caugi.org/dev/reference/condition_marginalize.md),
 [`count_dags()`](https://caugi.org/dev/reference/count_dags.md),
 [`dag_from_pdag()`](https://caugi.org/dev/reference/dag_from_pdag.md),
+[`dag_to_cpdag()`](https://caugi.org/dev/reference/dag_to_cpdag.md),
+[`dag_to_mpdag()`](https://caugi.org/dev/reference/dag_to_mpdag.md),
 [`dag_to_pag()`](https://caugi.org/dev/reference/dag_to_pag.md),
 [`enumerate_dags()`](https://caugi.org/dev/reference/enumerate_dags.md),
 [`exogenize()`](https://caugi.org/dev/reference/exogenize.md),
@@ -46,7 +49,7 @@ Other operations:
 ``` r
 cg <- caugi(A %-->% B, class = "DAG")
 skeleton(cg) # A --- B
-#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x5b7e2c3162e0>
+#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x5884996dcd40>
 #>   graph_class: UG
 #>   nodes: A, B
 #>   edges: A---B

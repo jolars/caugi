@@ -61,19 +61,12 @@ neighbours(cg, nodes = NULL, index = NULL, mode = "all")
   :   Nodes connected via partial edges (edges with circle endpoints:
       `o-o`, `o->`, `--o`)
 
-  Not all modes are valid for all graph classes:
+  Each neighbor is listed once, even when several edges join it to the
+  node.
 
-  - DAG: `"in"`, `"out"`, `"all"` only
-
-  - PDAG: `"in"`, `"out"`, `"undirected"`, `"all"`
-
-  - UG: `"undirected"`, `"all"` only
-
-  - ADMG: `"in"`, `"out"`, `"bidirected"`, `"all"`
-
-  - PAG: all modes; `"in"` and `"out"` follow `-->` edges only
-
-  - UNKNOWN: all modes allowed
+  Every mode works for every graph class. A mode the class has no edges
+  for, such as `"undirected"` in a DAG, gives `NULL`. In a PAG, `"in"`
+  and `"out"` follow `-->` edges only.
 
 ## Value
 
@@ -92,6 +85,7 @@ Other queries:
 [`edge_types()`](https://caugi.org/dev/reference/edge_types.md),
 [`edges()`](https://caugi.org/dev/reference/edges.md),
 [`exogenous()`](https://caugi.org/dev/reference/exogenous.md),
+[`has_edge()`](https://caugi.org/dev/reference/has_edge.md),
 [`is_acyclic()`](https://caugi.org/dev/reference/is_acyclic.md),
 [`is_admg()`](https://caugi.org/dev/reference/is_admg.md),
 [`is_ag()`](https://caugi.org/dev/reference/is_ag.md),
@@ -108,6 +102,7 @@ Other queries:
 [`is_visible_edge()`](https://caugi.org/dev/reference/is_visible_edge.md),
 [`m_separated()`](https://caugi.org/dev/reference/m_separated.md),
 [`markov_blanket()`](https://caugi.org/dev/reference/markov_blanket.md),
+[`markov_equivalent()`](https://caugi.org/dev/reference/markov_equivalent.md),
 [`nodes()`](https://caugi.org/dev/reference/nodes.md),
 [`parents()`](https://caugi.org/dev/reference/parents.md),
 [`posteriors()`](https://caugi.org/dev/reference/posteriors.md),

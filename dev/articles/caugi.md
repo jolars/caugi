@@ -24,7 +24,7 @@ cg <- caugi(
   class = "DAG"
 )
 cg
-#> <caugi object; 4 nodes, 4 edges; simple: TRUE; session=0x642fda5a8990>
+#> <caugi object; 4 nodes, 4 edges; simple: TRUE; session=0x5a2ffc791370>
 #>   graph_class: DAG
 #>   nodes: A, B, C, D
 #>   edges: A-->B, A-->C, B-->C, B-->D
@@ -44,7 +44,7 @@ other *properties*. Let’s check the other properties.
 ``` r
 
 cg@session
-#> <pointer: 0x642fda5a8990>
+#> <pointer: 0x5a2ffc791370>
 ```
 
 This is the session pointer to the Rust graph object that `caugi`
@@ -67,10 +67,10 @@ several edges between a pair of nodes. Every other class must be simple:
 ``` r
 
 caugi(A %-->% B, B %-->% A, class = "DAG")
-#> Error in `rs_resolve_class()`:
+#> Error:
 #> ! Parallel edges not allowed in simple graphs (A -> B)
 caugi(A %-->% B, B %-->% A, class = "UNKNOWN")
-#> <caugi object; 2 nodes, 2 edges; simple: FALSE; session=0x642fdc13d870>
+#> <caugi object; 2 nodes, 2 edges; simple: FALSE; session=0x5a2ffe43e270>
 #>   graph_class: UNKNOWN
 #>   nodes: A, B
 #>   edges: A-->B, B-->A
@@ -130,7 +130,7 @@ cg_modified <- cg |>
   remove_edges(A %-->% B, B %-->% C + D) |>
   add_edges(B %-->% A, D %-->% C)
 cg_modified
-#> <caugi object; 4 nodes, 3 edges; simple: TRUE; session=0x642fdb0313e0>
+#> <caugi object; 4 nodes, 3 edges; simple: TRUE; session=0x5a2ffd09adf0>
 #>   graph_class: DAG
 #>   nodes: A, B, C, D
 #>   edges: A-->C, B-->A, D-->C
@@ -153,6 +153,32 @@ aid(cg, cg_modified)
 shd(cg, cg_modified, normalized = TRUE)
 #> [1] 0.6666667
 ```
+
+## Background knowledge
+
+What you know before looking at data, such as tiers or edges that are
+required or forbidden, goes into
+[`knowledge()`](https://caugi.org/dev/reference/knowledge.md).
+[`holds()`](https://caugi.org/dev/reference/orient.md) checks it against
+a graph, and [`orient()`](https://caugi.org/dev/reference/orient.md)
+applies it. Here, `A` comes first in time, and `B` does not cause `C`.
+We apply that to the CPDAG of `cg`, which stands for the DAGs that are
+Markov equivalent to it.
+
+``` r
+
+bk <- knowledge(tier(early = A, late = B + C + D), !(B %-->% C))
+cpdag <- dag_to_cpdag(cg)
+holds(cpdag, bk)
+orient(cpdag, bk)
+#> <caugi object; 4 nodes, 4 edges; simple: TRUE; session=0x5a2ffdea2b30>
+#>   graph_class: DAG
+#>   nodes: A, B, C, D
+#>   edges: A-->B, A-->C, B-->D, C-->B
+plot(bk)
+```
+
+![](caugi_files/figure-html/unnamed-chunk-11-1.png)
 
 ## There you go!
 
@@ -181,7 +207,7 @@ to do with `caugi`.
 ``` r
 
 cg@session
-#> <pointer: 0x642fda5a8990>
+#> <pointer: 0x5a2ffc791370>
 ```
 
 This is the Rust GraphSession pointer that holds the canonical graph

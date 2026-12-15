@@ -14,15 +14,18 @@ E(cg, ...)
 
 - cg:
 
-  A `caugi` object.
+  A `caugi` object, or background knowledge.
 
 - ...:
 
-  Additional arguments (currently unused).
+  For background knowledge, `expand = TRUE` lists every pair the
+  knowledge constrains, tiers and exogenous nodes included, in the
+  fewest statements.
 
 ## Value
 
-A `data.table` with columns `from`, `edge`, and `to`.
+A `data.table` with columns `from`, `edge`, and `to`. For background
+knowledge, also `status`: `"required"` or `"forbidden"`.
 
 ## See also
 
@@ -35,6 +38,7 @@ Other queries:
 [`districts()`](https://caugi.org/dev/reference/districts.md),
 [`edge_types()`](https://caugi.org/dev/reference/edge_types.md),
 [`exogenous()`](https://caugi.org/dev/reference/exogenous.md),
+[`has_edge()`](https://caugi.org/dev/reference/has_edge.md),
 [`is_acyclic()`](https://caugi.org/dev/reference/is_acyclic.md),
 [`is_admg()`](https://caugi.org/dev/reference/is_admg.md),
 [`is_ag()`](https://caugi.org/dev/reference/is_ag.md),
@@ -51,6 +55,7 @@ Other queries:
 [`is_visible_edge()`](https://caugi.org/dev/reference/is_visible_edge.md),
 [`m_separated()`](https://caugi.org/dev/reference/m_separated.md),
 [`markov_blanket()`](https://caugi.org/dev/reference/markov_blanket.md),
+[`markov_equivalent()`](https://caugi.org/dev/reference/markov_equivalent.md),
 [`neighbors()`](https://caugi.org/dev/reference/neighbors.md),
 [`nodes()`](https://caugi.org/dev/reference/nodes.md),
 [`parents()`](https://caugi.org/dev/reference/parents.md),

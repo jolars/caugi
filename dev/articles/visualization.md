@@ -185,7 +185,7 @@ the other. You can also specify the partition explicitly:
 partition <- c(TRUE, TRUE, TRUE, FALSE, FALSE, FALSE)
 plot(
   bipartite_graph,
-  layout = caugi_layout_bipartite,
+  layout = "bipartite",
   partition = partition,
   orientation = "rows"
 )
@@ -259,7 +259,12 @@ tiers_df <- data.frame(
   tier = c(1, 1, 2, 2, 3)
 )
 
-layout_df <- caugi_layout_tiered(cg_tiered, tiers_df, orientation = "rows")
+layout_df <- caugi_layout(
+  cg_tiered,
+  method = "tiered",
+  tiers = tiers_df,
+  orientation = "rows"
+)
 
 plot(cg_tiered, layout = layout_df)
 ```
@@ -359,7 +364,7 @@ plot(
   node_style = list(
     by_node = list(
       A = list(fill = "red", col = "blue", lwd = 2),
-      B = list(padding = "2")
+      B = list(padding = 2)
     )
   )
 )
@@ -522,9 +527,10 @@ edge around the node, leaving all node positions untouched:
 
 cg_clique <- caugi(A %---% B + C, B %---% C)
 tiers_clique <- list(c("A", "B", "C"))
-layout_clique <- caugi_layout_tiered(
+layout_clique <- caugi_layout(
   cg_clique,
-  tiers_clique,
+  method = "tiered",
+  tiers = tiers_clique,
   orientation = "rows"
 )
 
@@ -977,6 +983,9 @@ The following options can be configured under `plot`:
   [`grid::gpar()`](https://rdrr.io/r/grid/gpar.html))
 - **`title_style`**: List with `col`, `fontface`, and `fontsize`
 
+Setting an option that does not exist, or a value of another kind than
+its default (a string for `padding`, say), is an error.
+
 ``` r
 
 # View all current options
@@ -1007,7 +1016,7 @@ caugi_options()
 #> [1] 1.5
 #> 
 #> $plot$edge_style$fill
-#> [1] "black"
+#> NULL
 #> 
 #> $plot$edge_style$route
 #> [1] TRUE
@@ -1076,7 +1085,7 @@ caugi_options("plot")
 #> [1] 1.5
 #> 
 #> $edge_style$fill
-#> [1] "black"
+#> NULL
 #> 
 #> $edge_style$route
 #> [1] TRUE

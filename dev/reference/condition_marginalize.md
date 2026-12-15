@@ -7,7 +7,13 @@ bidirected, and undirected edges.
 ## Usage
 
 ``` r
-condition_marginalize(cg, cond_vars = NULL, marg_vars = NULL)
+condition_marginalize(
+  cg,
+  selection = NULL,
+  latents = NULL,
+  cond_vars,
+  marg_vars
+)
 ```
 
 ## Arguments
@@ -16,13 +22,17 @@ condition_marginalize(cg, cond_vars = NULL, marg_vars = NULL)
 
   A `caugi` ancestral graph of class `"AG"`.
 
-- cond_vars:
+- selection:
 
-  Character vector of nodes to condition on.
+  Character vector of nodes to condition on, as selection variables.
 
-- marg_vars:
+- latents:
 
   Character vector of nodes to marginalize over.
+
+- cond_vars, marg_vars:
+
+  Deprecated; use `selection` and `latents`.
 
 ## Value
 
@@ -39,6 +49,8 @@ Markov models." Ann. Statist. 30 (4) 962 - 1030, August 2002.
 Other operations:
 [`count_dags()`](https://caugi.org/dev/reference/count_dags.md),
 [`dag_from_pdag()`](https://caugi.org/dev/reference/dag_from_pdag.md),
+[`dag_to_cpdag()`](https://caugi.org/dev/reference/dag_to_cpdag.md),
+[`dag_to_mpdag()`](https://caugi.org/dev/reference/dag_to_mpdag.md),
 [`dag_to_pag()`](https://caugi.org/dev/reference/dag_to_pag.md),
 [`enumerate_dags()`](https://caugi.org/dev/reference/enumerate_dags.md),
 [`exogenize()`](https://caugi.org/dev/reference/exogenize.md),
@@ -61,13 +73,13 @@ mg <- caugi(
   class = "DAG"
 )
 
-condition_marginalize(mg, marg_vars = "U") # ADMG
-#> <caugi object; 4 nodes, 3 edges; simple: TRUE; session=0x5b7e2aea8040>
+condition_marginalize(mg, latents = "U") # ADMG
+#> <caugi object; 4 nodes, 3 edges; simple: TRUE; session=0x588494e2c800>
 #>   graph_class: AG
 #>   nodes: A, B, X, Y
 #>   edges: A-->X, B-->Y, X<->Y
-condition_marginalize(mg, cond_vars = "U") # DAG
-#> <caugi object; 4 nodes, 2 edges; simple: TRUE; session=0x5b7e25676e40>
+condition_marginalize(mg, selection = "U") # DAG
+#> <caugi object; 4 nodes, 2 edges; simple: TRUE; session=0x58849b45a400>
 #>   graph_class: AG
 #>   nodes: A, B, X, Y
 #>   edges: A-->X, B-->Y

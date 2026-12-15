@@ -4,6 +4,44 @@
 
 ### New Features
 
+- [`knowledge()`](https://caugi.org/dev/reference/knowledge.md) holds
+  background knowledge about a graph: required edges (`A %-->% B`),
+  forbidden edges (`!(A %-->% B)`), tiers and exogenous nodes. caugi’s
+  verbs edit it, with a `status` argument for the edge verbs, and
+  [`set_tiers()`](https://caugi.org/dev/reference/set_tiers.md) and
+  [`set_exogenous()`](https://caugi.org/dev/reference/set_tiers.md)
+  replace its tiers and exogenous nodes.
+
+- `orient(cg, bk)` applies background knowledge to a DAG, PDAG, CPDAG or
+  MPDAG, `holds(cg, bk)` checks it, and `dag_to_mpdag(dag, bk)` gives
+  the MPDAG of a DAG and background knowledge.
+
+- `has_edge(cg, X, Y)` checks whether any edge joins `X` and `Y`.
+
+- [`markov_blanket()`](https://caugi.org/dev/reference/markov_blanket.md)
+  accepts PAGs, reading the blanket off a member MAG.
+
+- `markov_equivalent(cg1, cg2)` checks whether two DAGs or CPDAGs are
+  Markov equivalent, by comparing their CPDAGs
+  ([\#442](https://github.com/frederikfabriciusbjerre/caugi/issues/442)).
+
+- [`dag_to_cpdag()`](https://caugi.org/dev/reference/dag_to_cpdag.md)
+  returns the CPDAG of a DAG’s Markov equivalence class
+  ([\#441](https://github.com/frederikfabriciusbjerre/caugi/issues/441)).
+
+- `cg[c("A", "B")]` gives the subgraph on nodes `A` and `B`, as
+  [`subgraph()`](https://caugi.org/dev/reference/subgraph.md) does;
+  numeric indices select by position
+  ([\#447](https://github.com/frederikfabriciusbjerre/caugi/issues/447)).
+
+- Built-in reverse edges `<--`, `<-o` and `o--` complete the nine
+  endpoint combinations
+  ([\#443](https://github.com/frederikfabriciusbjerre/caugi/issues/443)).
+  They are stored as the mirrored `-->`, `o->` and `--o`, so
+  `caugi(B %<--% A) == caugi(A %-->% B)`, and every conversion and
+  comparison treats them alike. Registering a custom `<--` now errors,
+  as it is built in.
+
 - [`as_caugi()`](https://caugi.org/dev/reference/as_caugi.md) now reads
   a data.frame or data.table edge list with columns `from`, `edge` and
   `to`, such as the output of
@@ -105,12 +143,12 @@
   `type = "optimal"` returns the O-set of Henckel, Perković &
   Maathuis (2022) for node sets. As in their Remark 3.14 and
   [`pcalg::optAdjSet()`](https://rdrr.io/pkg/pcalg/man/optAdjSet.html),
-  nodes of `Y` that are not descendants of `X` are dropped with a
-  warning, since the total effect on them is zero. A dropped node can
-  itself be in the returned set, e.g. `Y2` for `X --> Y1 <-- Y2`.
+  nodes of `Y` that are not descendants of `X` are dropped, since the
+  total effect on them is zero. A dropped node can itself be in the
+  returned set, e.g. `Y2` for `X --> Y1 <-- Y2`.
 
-- [`is_valid_backdoor()`](https://caugi.org/dev/reference/is_valid_backdoor.md),
-  [`all_backdoor_sets()`](https://caugi.org/dev/reference/all_backdoor_sets.md)
+- [`is_valid_backdoor()`](https://caugi.org/dev/reference/adjustment_deprecated.md),
+  [`all_backdoor_sets()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   and [`d_separated()`](https://caugi.org/dev/reference/d_separated.md)
   now accept several treatments `X` and outcomes `Y` on DAGs. The
   back-door functions use the generalized back-door criterion of
@@ -119,11 +157,49 @@
   treatments blocks every back-door path from `Xi` to `Y`. With one
   treatment and one outcome this is Pearl’s back-door criterion, so
   single-pair results are unchanged.
-  [`is_valid_backdoor()`](https://caugi.org/dev/reference/is_valid_backdoor.md)
+  [`is_valid_backdoor()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   is now linear in the graph size; it was cubic in the number of parents
   of `X`.
 
+- [`all_adjustment_sets()`](https://caugi.org/dev/reference/all_adjustment_sets.md)
+  enumerates the adjustment sets of a DAG or an ADMG.
+  `type = "adjustment"` (the default) uses the generalized adjustment
+  criterion, which is complete and is new for DAGs; `type = "backdoor"`
+  uses the generalized back-door criterion on DAGs, as
+  [`all_backdoor_sets()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  did. The two differ when a valid set holds a descendant of `X` off the
+  causal paths
+  ([\#354](https://github.com/frederikfabriciusbjerre/caugi/issues/354)).
+
+- [`is_valid_adjustment()`](https://caugi.org/dev/reference/is_valid_adjustment.md)
+  checks whether a set is a valid adjustment set in a DAG or an ADMG.
+  `type = "adjustment"` (the default) uses the generalized adjustment
+  criterion, which is complete and is new for DAGs; `type = "backdoor"`
+  uses the generalized back-door criterion on DAGs, as
+  [`is_valid_backdoor()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  did
+  ([\#355](https://github.com/frederikfabriciusbjerre/caugi/issues/355)).
+
+- [`latent_project()`](https://caugi.org/dev/reference/latent_project.md)
+  also takes ADMGs, so latents can be projected out of a graph that
+  already has bidirected edges, or in several steps
+  ([\#353](https://github.com/frederikfabriciusbjerre/caugi/issues/353)).
+
 ### Performance Improvements
+
+- [`all_backdoor_sets()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  tests each candidate set as it generates it, and keeps only the
+  back-door sets. It used to build every subset up to `max_size` in
+  memory first
+  ([\#399](https://github.com/frederikfabriciusbjerre/caugi/issues/399)).
+
+- [`condition_marginalize()`](https://caugi.org/dev/reference/condition_marginalize.md)
+  is now polynomial instead of exponential. It tried every subset of the
+  remaining nodes as a separating set for each pair; now one
+  m-separation test per pair decides adjacency (Richardson and Spirtes
+  2002, Theorem 4.2(iv)). A 23-node DAG took 150 seconds; it now takes
+  0.04 seconds
+  ([\#397](https://github.com/frederikfabriciusbjerre/caugi/issues/397)).
 
 - [`is_mag()`](https://caugi.org/dev/reference/is_mag.md) is now
   polynomial instead of exponential. It tried every subset of the other
@@ -140,11 +216,153 @@
   view is now kept. This halves the cost of graphs whose check is
   expensive, such as CPDAGs and MPDAGs.
 
+### Improvements
+
+- [`caugi_options()`](https://caugi.org/dev/reference/caugi_options.md)
+  checks what it sets: an unknown option name, or a value of another
+  kind than its default, such as a string for a number, now errors
+  instead of being stored and failing later
+  ([\#437](https://github.com/frederikfabriciusbjerre/caugi/issues/437)).
+
+- “graph is not a CPDAG” errors now name the culprit when it is a
+  chordless cycle in a chain component,
+  e.g. `A --- B --- C --- D --- A`, or an arrow that is not strongly
+  protected
+  ([\#440](https://github.com/frederikfabriciusbjerre/caugi/issues/440)).
+
+- “contains a directed cycle” errors for DAGs, PDAGs, ADMGs and
+  ancestral graphs now print the cycle, e.g.
+  `DAG contains a directed cycle: A -> B -> C -> A`
+  ([\#439](https://github.com/frederikfabriciusbjerre/caugi/issues/439)).
+
+- Errors from caugi’s Rust code and internal helpers no longer name the
+  internal function that raised them, such as
+  `Error in rs_resolve_class(session, class)`; they show only the
+  message
+  ([\#438](https://github.com/frederikfabriciusbjerre/caugi/issues/438)).
+
+- [`adjustment_set()`](https://caugi.org/dev/reference/adjustment_set.md)
+  returns `NULL` instead of an error when the requested construction
+  finds no valid set: none exists, the parents of `X` are not valid
+  (`type = "parents"`), or no node of `Y` is a descendant of `X`
+  (`type = "optimal"`). Every “no set” answer is now `NULL`, as for
+  overlapping `X` and `Y`, while `character(0)` still means adjusting
+  for nothing is valid.
+
+- [`neighbors()`](https://caugi.org/dev/reference/neighbors.md) defines
+  every mode from edge endpoints
+  ([\#385](https://github.com/frederikfabriciusbjerre/caugi/issues/385)).
+  On UNKNOWN graphs, `"in"` and `"out"` no longer return the other end
+  of `<->`, `o->` or `--o`, as a parent or child needs a tail at one end
+  and an arrowhead at the other. `"partial"` takes a circle at either
+  end, so it finds `o->` and `--o` seen from the end without the circle.
+  Parallel edges, such as a bow, no longer list a neighbor twice. A mode
+  the graph class has no edges for, such as `"undirected"` in a DAG,
+  gives `NULL` instead of an error, in
+  [`neighbors()`](https://caugi.org/dev/reference/neighbors.md),
+  [`parents()`](https://caugi.org/dev/reference/parents.md),
+  [`children()`](https://caugi.org/dev/reference/children.md) and
+  [`spouses()`](https://caugi.org/dev/reference/spouses.md).
+  [`parents()`](https://caugi.org/dev/reference/parents.md) and
+  [`children()`](https://caugi.org/dev/reference/children.md) now work
+  on UNKNOWN graphs, as
+  [`neighbors()`](https://caugi.org/dev/reference/neighbors.md) with
+  `mode = "in"` and `"out"`.
+
 ### Bug Fixes
+
+- An AG built with `simple = FALSE` no longer accepts a self-loop such
+  as `A --- A` or `A <-> A`; only UNKNOWN graphs can have self-loops.
+  The ADMG self-loop error names the node instead of giving its index.
+
+- caugi builds on Windows with Rust 1.100 or later, which needs the
+  `synchronization` library at link time.
+
+- [`write_dot()`](https://caugi.org/dev/reference/write_dot.md) and
+  [`write_mermaid()`](https://caugi.org/dev/reference/write_mermaid.md)
+  write UTF-8 in every locale. Under a non-UTF-8 locale they lost
+  non-ASCII node names
+  ([\#417](https://github.com/frederikfabriciusbjerre/caugi/issues/417)).
+
+- [`to_mermaid()`](https://caugi.org/dev/reference/to_mermaid.md) keeps
+  isolated nodes when the graph has edges. A node whose name Mermaid
+  can’t read as an ID, such as `my var` or `end`, is written as
+  `nK["name"]` with a generated ID, not as an ID Mermaid rejects
+  ([\#413](https://github.com/frederikfabriciusbjerre/caugi/issues/413)).
+
+- Every exporter refuses edges with a custom glyph from
+  [`register_caugi_edge()`](https://caugi.org/dev/reference/register_caugi_edge.md),
+  as none can record what the glyph means.
+  [`to_dot()`](https://caugi.org/dev/reference/to_dot.md),
+  [`to_mermaid()`](https://caugi.org/dev/reference/to_mermaid.md),
+  [`as_igraph()`](https://caugi.org/dev/reference/as_igraph.md) and
+  [`as_bnlearn()`](https://caugi.org/dev/reference/as_bnlearn.md) wrote
+  them as plain arrows, reversed them or dropped them, and
+  [`write_caugi()`](https://caugi.org/dev/reference/write_caugi.md) and
+  [`write_graphml()`](https://caugi.org/dev/reference/write_graphml.md)
+  wrote files that only a session with the same glyph registered could
+  read
+  ([\#404](https://github.com/frederikfabriciusbjerre/caugi/issues/404)).
+
+- [`generate_graph()`](https://caugi.org/dev/reference/generate_graph.md)
+  no longer draws an unused node order, so a given seed now gives a
+  different graph than before.
+
+- [`plot()`](https://caugi.org/dev/reference/plot.caugi.md) errors when
+  a `size`, `padding`, `lwd`, `arrow_size` or `circle_size` in
+  `node_style` or `edge_style` is not a number, or is negative (`size`
+  must be positive). They were drawn as given, and a string such as
+  `padding = "2"` was converted silently.
+
+- [`aid()`](https://caugi.org/dev/reference/aid.md) returns 0 for graphs
+  with fewer than two nodes, as
+  [`hd()`](https://caugi.org/dev/reference/hd.md) and
+  [`shd()`](https://caugi.org/dev/reference/shd.md) do, instead of
+  erroring.
+
+- [`simulate_data()`](https://caugi.org/dev/reference/simulate_data.md)
+  checks `coef_range` and `error_sd`, which were used unchecked, and
+  centers a constant column under `standardize = TRUE` instead of
+  filling it with `NaN`.
+
+- [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  and
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  error when `X` or `Y` names no nodes, as
+  [`adjustment_set()`](https://caugi.org/dev/reference/adjustment_set.md)
+  does. They returned `TRUE` and `list(character(0))`.
+
+- [`shd()`](https://caugi.org/dev/reference/shd.md) counts each edge
+  between a pair of nodes. A pair with two edges, such as `A --> B` and
+  `A <-> B` from
+  [`latent_project()`](https://caugi.org/dev/reference/latent_project.md),
+  was compared by one edge on each side, so `shd(g, g)` could be 1 and
+  `shd(g1, g2)` could differ from `shd(g2, g1)`. Now a missing, extra or
+  differently typed edge adds 1, so that pair is 1 from `A --> B` and 2
+  from no edge
+  ([\#389](https://github.com/frederikfabriciusbjerre/caugi/issues/389)).
+
+- [`skeleton()`](https://caugi.org/dev/reference/skeleton.md) works on
+  every graph class, as its documentation said: every edge becomes
+  `---`, parallel edges become one and self-loops are dropped. It only
+  accepted DAGs and PDAGs
+  ([\#444](https://github.com/frederikfabriciusbjerre/caugi/issues/444)).
 
 - Plot compositions using `+`, `|`, and `/` now give equal space to all
   plots in the same row or column, while preserving mixed layouts
   ([\#434](https://github.com/frederikfabriciusbjerre/caugi/issues/434)).
+
+- Symmetric edges (`---`, `<->`, `o-o`) match whichever way they are
+  written
+  ([\#392](https://github.com/frederikfabriciusbjerre/caugi/issues/392)).
+  `remove_edges(cg, B %---% A)` removes `A --- B`,
+  [`add_edges()`](https://caugi.org/dev/reference/caugi_verbs.md) leaves
+  an edge already in the graph unchanged whichever way it is written,
+  and [`set_edges()`](https://caugi.org/dev/reference/caugi_verbs.md)
+  replaces a symmetric edge between the pair in any graph. A symmetric
+  edge is stored from the node that comes first in `nodes(cg)`. Given
+  both ways in one input, as in `caugi(A %---% B, B %---% A)`, it is
+  still a duplicate and errors.
 
 - [`write_graphml()`](https://caugi.org/dev/reference/write_graphml.md)
   and
@@ -166,9 +384,9 @@
   e.g. `descendants(cg, character(0))`, now say which argument is empty
   instead of “Expected non zero length”.
 
-- [`all_backdoor_sets()`](https://caugi.org/dev/reference/all_backdoor_sets.md)
+- [`all_backdoor_sets()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   and
-  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/all_adjustment_sets_admg.md)
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   now validate `max_size` in R, with a plain error instead of a message
   about the input having “been subtracted with 1”.
 
@@ -195,9 +413,34 @@
   used to come back as `-->` edges in both directions. A matrix with
   circle marks can now be read with `class = "UNKNOWN"`.
 
-- [`is_valid_backdoor()`](https://caugi.org/dev/reference/is_valid_backdoor.md)
+- [`is_valid_backdoor()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   now rejects a `Z` that contains a node of `Y`. It accepted, for
   example, `Z = "Y"` for `X <-- U --> Y`.
+
+- Overlapping node sets are answered, not rejected
+  ([\#387](https://github.com/frederikfabriciusbjerre/caugi/issues/387)).
+  [`d_separated()`](https://caugi.org/dev/reference/d_separated.md) and
+  [`m_separated()`](https://caugi.org/dev/reference/m_separated.md)
+  document their convention: nodes of `Z` are dropped from `X` and `Y`
+  first. Adjustment sets are defined for pairwise disjoint `X`, `Y` and
+  `Z`, so the adjustment functions treat any other triple as not
+  admissible:
+  [`is_valid_backdoor()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  and
+  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  return `FALSE`,
+  [`adjustment_set()`](https://caugi.org/dev/reference/adjustment_set.md)
+  returns `NULL`, and
+  [`all_backdoor_sets()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  and
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  return [`list()`](https://rdrr.io/r/base/list.html), where some of
+  them errored and
+  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  accepted a `Z` holding `Y` when `X` has no effect on `Y`.
+  [`minimal_separator()`](https://caugi.org/dev/reference/minimal_separator.md)
+  returns `NULL` when `X` and `Y` overlap or `I` contains a node of
+  either; it returned a set that does not separate them.
 
 - caugi’s JSON output now validates against its published schema: the
   schema allows the top-level `$schema` key that every file has, and its
@@ -424,15 +667,15 @@
   [`read_caugi()`](https://caugi.org/dev/reference/read_caugi.md) now
   expand `~` in `path`.
 
-- [`caugi_layout_sugiyama()`](https://caugi.org/dev/reference/caugi_layout_sugiyama.md)
+- [`caugi_layout_sugiyama()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md)
   now places parents above their children, matching the documented
   top-to-bottom flow. This also fixes automatic layouts and plots of
   DAGs, including graphs with disconnected components
   ([\#421](https://github.com/frederikfabriciusbjerre/caugi/issues/421)).
 
-- [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/is_valid_adjustment_admg.md)
+- [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   and
-  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/all_adjustment_sets_admg.md)
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   no longer reject valid adjustment sets that contain a descendant of a
   treatment. The forbidden set counted every treatment that is an
   ancestor of `Y` as a node on a causal path, so it forbade all of
@@ -471,11 +714,11 @@
   [`d_separated()`](https://caugi.org/dev/reference/d_separated.md),
   [`m_separated()`](https://caugi.org/dev/reference/m_separated.md),
   [`adjustment_set()`](https://caugi.org/dev/reference/adjustment_set.md),
-  [`is_valid_backdoor()`](https://caugi.org/dev/reference/is_valid_backdoor.md),
-  [`all_backdoor_sets()`](https://caugi.org/dev/reference/all_backdoor_sets.md),
+  [`is_valid_backdoor()`](https://caugi.org/dev/reference/adjustment_deprecated.md),
+  [`all_backdoor_sets()`](https://caugi.org/dev/reference/adjustment_deprecated.md),
   [`minimal_separator()`](https://caugi.org/dev/reference/minimal_separator.md),
-  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/is_valid_adjustment_admg.md),
-  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/all_adjustment_sets_admg.md)
+  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md),
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   and
   [`is_visible_edge()`](https://caugi.org/dev/reference/is_visible_edge.md)
   (`X_index`, `Y_index`, `Z_index`, `I_index`, `R_index`, `from_index`,
@@ -494,6 +737,73 @@
   [`posteriors()`](https://caugi.org/dev/reference/posteriors.md)
   instead. Setting it to `FALSE` still works but warns
   ([\#364](https://github.com/frederikfabriciusbjerre/caugi/issues/364)).
+
+- The `x` argument of
+  [`caugi_layout()`](https://caugi.org/dev/reference/caugi_layout.md) is
+  deprecated and will be removed in caugi 2.0.0. Use `cg`, as every
+  other function does. Supplying `x` still works but warns
+  ([\#363](https://github.com/frederikfabriciusbjerre/caugi/issues/363)).
+
+- [`caugi_layout_sugiyama()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md),
+  [`caugi_layout_fruchterman_reingold()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md),
+  [`caugi_layout_kamada_kawai()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md),
+  [`caugi_layout_bipartite()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md),
+  [`caugi_layout_tiered()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md)
+  and
+  [`caugi_layout_circle()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md)
+  are deprecated and will be removed in caugi 2.0.0. Use
+  [`caugi_layout()`](https://caugi.org/dev/reference/caugi_layout.md)
+  with the matching `method` instead; it takes `partition`, `tiers` and
+  `orientation` in `...`, now documented there. Calling them still works
+  but warns
+  ([\#367](https://github.com/frederikfabriciusbjerre/caugi/issues/367)).
+
+- The `truth` and `guess` arguments of
+  [`aid()`](https://caugi.org/dev/reference/aid.md) are deprecated and
+  will be removed in caugi 2.0.0. Use `cg1` (the true graph) and `cg2`,
+  as [`shd()`](https://caugi.org/dev/reference/shd.md),
+  [`hd()`](https://caugi.org/dev/reference/hd.md) and
+  [`markov_equivalent()`](https://caugi.org/dev/reference/markov_equivalent.md)
+  do. Supplying them still works but warns
+  ([\#362](https://github.com/frederikfabriciusbjerre/caugi/issues/362)).
+
+- Passing equations in `...` to
+  [`simulate_data()`](https://caugi.org/dev/reference/simulate_data.md)
+  is deprecated and will be removed in caugi 2.0.0. Pass them as a named
+  list of one-sided formulas in the new `equations` argument instead,
+  e.g. `equations = list(B = ~ 0.5 * A + rnorm(n))`. This also works for
+  nodes named like
+  [`simulate_data()`](https://caugi.org/dev/reference/simulate_data.md)’s
+  own arguments, such as `n`, `c` or `seed`. Passing them in `...` still
+  works but warns
+  ([\#369](https://github.com/frederikfabriciusbjerre/caugi/issues/369)).
+
+- [`all_backdoor_sets()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  and
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  are deprecated and will be removed in caugi 2.0.0. Use
+  `all_adjustment_sets(type = "backdoor")` and
+  [`all_adjustment_sets()`](https://caugi.org/dev/reference/all_adjustment_sets.md)
+  instead. Calling them still works but warns
+  ([\#354](https://github.com/frederikfabriciusbjerre/caugi/issues/354)).
+
+- [`is_valid_backdoor()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  and
+  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
+  are deprecated and will be removed in caugi 2.0.0. Use
+  `is_valid_adjustment(type = "backdoor")` and
+  [`is_valid_adjustment()`](https://caugi.org/dev/reference/is_valid_adjustment.md)
+  instead. Calling them still works but warns
+  ([\#355](https://github.com/frederikfabriciusbjerre/caugi/issues/355)).
+
+- The `cond_vars` and `marg_vars` arguments of
+  [`condition_marginalize()`](https://caugi.org/dev/reference/condition_marginalize.md)
+  are deprecated and will be removed in caugi 2.0.0. Use `selection` and
+  `latents`, as
+  [`dag_to_pag()`](https://caugi.org/dev/reference/dag_to_pag.md) and
+  [`latent_project()`](https://caugi.org/dev/reference/latent_project.md)
+  do. Supplying them still works but warns
+  ([\#361](https://github.com/frederikfabriciusbjerre/caugi/issues/361)).
 
 ## caugi 1.4.0
 
@@ -520,9 +830,15 @@ CRAN release: 2026-10-27
 
 ### Improvements
 
+- [`plot()`](https://caugi.org/dev/reference/plot.caugi.md) defaults
+  arrowhead fill to the final edge `col`, while preserving explicit
+  `fill` settings
+  ([\#435](https://github.com/frederikfabriciusbjerre/caugi/issues/435)).
+
 - [`is_simple()`](https://caugi.org/dev/reference/is_simple.md) now
   always checks the graph itself instead of returning the declared
   `simple` flag; `force_check` is ignored.
+
 - [`remove_edges()`](https://caugi.org/dev/reference/caugi_verbs.md)
   without `edge` now only errors when the given pair actually holds
   several edges, instead of whenever the graph allows multi-edges.
@@ -552,9 +868,9 @@ CRAN release: 2026-10-27
 - [`m_separated()`](https://caugi.org/dev/reference/m_separated.md) now
   handles ADMG collider paths with multiple bidirected edges, such as
   `a -> b <-> c <-> d` given `{b, c}`. This also fixes
-  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/is_valid_adjustment_admg.md)
+  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   and
-  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/all_adjustment_sets_admg.md),
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md),
   which use the same separation routine in the proper backdoor graph.
 
 - [`dag_from_pdag()`](https://caugi.org/dev/reference/dag_from_pdag.md)
@@ -728,7 +1044,7 @@ CRAN release: 2026-05-05
 ### New Features
 
 - Add
-  [`caugi_layout_circle()`](https://caugi.org/dev/reference/caugi_layout_circle.md)
+  [`caugi_layout_circle()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md)
   and a `"circle"` method for
   [`caugi_layout()`](https://caugi.org/dev/reference/caugi_layout.md)
   that places nodes evenly along the perimeter of a circle
@@ -767,9 +1083,9 @@ CRAN release: 2026-05-05
   co-parents and gave false positives (e.g. claimed `Z ⊥ Y | X` for
   `Z -> X -> Y`, `X <-> Y`).
 - Fix
-  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/is_valid_adjustment_admg.md)
+  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   and
-  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/all_adjustment_sets_admg.md)
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   to verify the GAC’s m-separation condition in the proper backdoor
   graph rather than via a per-neighbour decomposition. The old check
   trivially accepted neighbours of `X` that were themselves in `Z`, so
@@ -927,12 +1243,12 @@ CRAN release: 2026-01-22
   [`caugi_layout()`](https://caugi.org/dev/reference/caugi_layout.md)
   function to compute node coordinates for graph visualization.
 - Add dedicated layout functions:
-  [`caugi_layout_sugiyama()`](https://caugi.org/dev/reference/caugi_layout_sugiyama.md),
-  [`caugi_layout_fruchterman_reingold()`](https://caugi.org/dev/reference/caugi_layout_fruchterman_reingold.md),
-  [`caugi_layout_kamada_kawai()`](https://caugi.org/dev/reference/caugi_layout_kamada_kawai.md),
-  [`caugi_layout_bipartite()`](https://caugi.org/dev/reference/caugi_layout_bipartite.md),
+  [`caugi_layout_sugiyama()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md),
+  [`caugi_layout_fruchterman_reingold()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md),
+  [`caugi_layout_kamada_kawai()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md),
+  [`caugi_layout_bipartite()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md),
   and
-  [`caugi_layout_tiered()`](https://caugi.org/dev/reference/caugi_layout_tiered.md).
+  [`caugi_layout_tiered()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md).
   Each function provides an API for its specific algorithm.
 - Add [`to_dot()`](https://caugi.org/dev/reference/to_dot.md) and
   [`write_dot()`](https://caugi.org/dev/reference/write_dot.md)
@@ -965,7 +1281,7 @@ CRAN release: 2026-01-22
   calls internally.
 - Adopt [air](https://github.com/posit-dev/air) as the R code formatter
   for the package.
-- [`caugi_layout_tiered()`](https://caugi.org/dev/reference/caugi_layout_tiered.md)
+- [`caugi_layout_tiered()`](https://caugi.org/dev/reference/caugi_layout_deprecated.md)
   now returns a `tier` column and `orientation` attribute in the layout
   data.frame, allowing
   [`plot()`](https://caugi.org/dev/reference/plot.caugi.md) to
@@ -998,9 +1314,9 @@ CRAN release: 2026-01-22
   [`m_separated()`](https://caugi.org/dev/reference/m_separated.md)
   (generalization of d-separation for graphs with bidirected edges).
 - Add functions for adjustment set validation in ADMGs:
-  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/is_valid_adjustment_admg.md)
+  [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   and
-  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/all_adjustment_sets_admg.md)
+  [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/adjustment_deprecated.md)
   implementing the Generalized Adjustment Criterion.
 - Add
   [`mutate_caugi()`](https://caugi.org/dev/reference/mutate_caugi.md)

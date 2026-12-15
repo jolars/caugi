@@ -43,6 +43,9 @@
 
   Get all exogenous nodes in a `caugi`
 
+- [`has_edge()`](https://caugi.org/dev/reference/has_edge.md) : Are two
+  nodes adjacent?
+
 - [`is_acyclic()`](https://caugi.org/dev/reference/is_acyclic.md) :
 
   Is the `caugi` acyclic?
@@ -107,6 +110,9 @@
 
   Get Markov blanket of nodes in a `caugi`
 
+- [`markov_equivalent()`](https://caugi.org/dev/reference/markov_equivalent.md)
+  : Are two graphs Markov equivalent?
+
 - [`neighbors()`](https://caugi.org/dev/reference/neighbors.md)
   [`neighbours()`](https://caugi.org/dev/reference/neighbors.md) :
 
@@ -132,8 +138,9 @@
 - [`spouses()`](https://caugi.org/dev/reference/spouses.md) : Get
   spouses (bidirected neighbors) of nodes in an ADMG
 
-- [`subgraph()`](https://caugi.org/dev/reference/subgraph.md) : Get the
-  induced subgraph
+- [`subgraph()`](https://caugi.org/dev/reference/subgraph.md)
+  [`` `[`( ``*`<caugi::caugi>`*`)`](https://caugi.org/dev/reference/subgraph.md)
+  : Get the induced subgraph
 
 - [`topological_sort()`](https://caugi.org/dev/reference/topological_sort.md)
   : Get a topological ordering of a DAG
@@ -152,20 +159,34 @@
 
   Manipulate nodes and edges of a `caugi`
 
+## Background knowledge
+
+- [`is_knowledge()`](https://caugi.org/dev/reference/is_knowledge.md) :
+  Is it background knowledge?
+- [`knowledge()`](https://caugi.org/dev/reference/knowledge.md) :
+  Background knowledge
+- [`orient()`](https://caugi.org/dev/reference/orient.md)
+  [`holds()`](https://caugi.org/dev/reference/orient.md) : Apply and
+  check background knowledge
+- [`required()`](https://caugi.org/dev/reference/required.md)
+  [`forbidden()`](https://caugi.org/dev/reference/required.md) :
+  Required and forbidden edges of background knowledge
+- [`set_tiers()`](https://caugi.org/dev/reference/set_tiers.md)
+  [`set_exogenous()`](https://caugi.org/dev/reference/set_tiers.md) :
+  Set the tiers or exogenous nodes of background knowledge
+- [`tiers()`](https://caugi.org/dev/reference/tiers.md) : Tiers of
+  background knowledge
+
 ## Adjustment and d-separation
 
 - [`adjustment_set()`](https://caugi.org/dev/reference/adjustment_set.md)
   : Compute an adjustment set
-- [`all_adjustment_sets_admg()`](https://caugi.org/dev/reference/all_adjustment_sets_admg.md)
-  : Get all valid adjustment sets in an ADMG
-- [`all_backdoor_sets()`](https://caugi.org/dev/reference/all_backdoor_sets.md)
-  : Get all backdoor sets up to a certain size.
+- [`all_adjustment_sets()`](https://caugi.org/dev/reference/all_adjustment_sets.md)
+  : Get all valid adjustment sets up to a certain size
 - [`d_separated()`](https://caugi.org/dev/reference/d_separated.md) :
   Are X and Y d-separated given Z?
-- [`is_valid_adjustment_admg()`](https://caugi.org/dev/reference/is_valid_adjustment_admg.md)
-  : Is a set a valid adjustment set in an ADMG?
-- [`is_valid_backdoor()`](https://caugi.org/dev/reference/is_valid_backdoor.md)
-  : Is a backdoor set valid?
+- [`is_valid_adjustment()`](https://caugi.org/dev/reference/is_valid_adjustment.md)
+  : Is a set a valid adjustment set?
 - [`minimal_separator()`](https://caugi.org/dev/reference/minimal_separator.md)
   [`minimal_d_separator()`](https://caugi.org/dev/reference/minimal_separator.md)
   : Compute a minimal separator
@@ -255,6 +276,12 @@
 - [`dag_from_pdag()`](https://caugi.org/dev/reference/dag_from_pdag.md)
   : Extend a PDAG to a DAG using the Dor-Tarsi Algorithm
 
+- [`dag_to_cpdag()`](https://caugi.org/dev/reference/dag_to_cpdag.md) :
+  Construct the CPDAG of a DAG
+
+- [`dag_to_mpdag()`](https://caugi.org/dev/reference/dag_to_mpdag.md) :
+  Construct the MPDAG of a DAG and background knowledge
+
 - [`dag_to_pag()`](https://caugi.org/dev/reference/dag_to_pag.md) :
   Construct the PAG of a DAG with latent variables
 
@@ -265,7 +292,7 @@
   Exogenize a graph
 
 - [`latent_project()`](https://caugi.org/dev/reference/latent_project.md)
-  : Project latent variables from a DAG to an ADMG
+  : Project latent variables out of a DAG or an ADMG
 
 - [`mag_to_pag()`](https://caugi.org/dev/reference/mag_to_pag.md) :
   Construct the PAG of a MAG's Markov equivalence class
@@ -341,18 +368,6 @@
   : Compose Plots Horizontally
 - [`caugi_layout()`](https://caugi.org/dev/reference/caugi_layout.md) :
   Compute Graph Layout
-- [`caugi_layout_bipartite()`](https://caugi.org/dev/reference/caugi_layout_bipartite.md)
-  : Bipartite Graph Layout
-- [`caugi_layout_circle()`](https://caugi.org/dev/reference/caugi_layout_circle.md)
-  : Circle Layout
-- [`caugi_layout_fruchterman_reingold()`](https://caugi.org/dev/reference/caugi_layout_fruchterman_reingold.md)
-  : Fruchterman-Reingold Force-Directed Layout
-- [`caugi_layout_kamada_kawai()`](https://caugi.org/dev/reference/caugi_layout_kamada_kawai.md)
-  : Kamada-Kawai Stress Minimization Layout
-- [`caugi_layout_sugiyama()`](https://caugi.org/dev/reference/caugi_layout_sugiyama.md)
-  : Sugiyama Hierarchical Layout
-- [`caugi_layout_tiered()`](https://caugi.org/dev/reference/caugi_layout_tiered.md)
-  : Tiered Graph Layout
 - [`caugi_plot()`](https://caugi.org/dev/reference/caugi_plot.md) : S7
   Class for caugi Plot
 - [`` `/`( ``*`<caugi_plot>`*`)`](https://caugi.org/dev/reference/divide-caugi_plot-caugi_plot.md)

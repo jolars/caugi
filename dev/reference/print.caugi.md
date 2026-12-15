@@ -49,7 +49,7 @@ Other caugi methods:
 ``` r
 cg <- caugi(A %-->% B, class = "DAG")
 print(cg)
-#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x5b7e24f81810>
+#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x58849a26cf10>
 #>   graph_class: DAG
 #>   nodes: A, B
 #>   edges: A-->B

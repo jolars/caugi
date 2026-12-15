@@ -90,7 +90,8 @@ It is the default of the <code>open</code> argument of <code><a href="ancestors.
 </ul></li>
 <li><p><code>edge_style</code>: List of default edge appearance parameters:</p><ul><li><p><code>arrow_size</code>: Arrow size in mm (default: <code>3</code>)</p></li>
 <li><p><code>circle_size</code>: Radius of endpoint circles for partial edges in mm (default: <code>1.5</code>)</p></li>
-<li><p><code>fill</code>: Arrow/line color (default: <code>"black"</code>)</p></li>
+<li><p><code>fill</code>: Arrowhead fill color (default: <code>NULL</code>, which uses the edge <code>col</code>,
+or <code>"black"</code> if <code>col</code> is unset)</p></li>
 <li><p><code>route</code>: Whether edges automatically bend around non-incident nodes they
 would otherwise cross (default: <code>TRUE</code>)</p></li>
 </ul></li>
@@ -101,6 +102,10 @@ would otherwise cross (default: <code>TRUE</code>)</p></li>
 </ul></li>
 </ul><p>Options set via <code>caugi_options()</code> serve as global defaults that can be
 overridden by arguments to <code><a href="plot.caugi.html">plot.caugi()</a></code>.</p>
+<p>Setting an option checks it: its name must be one of the defaults', and its
+value of the same kind as the default: a list, <code>TRUE</code> or <code>FALSE</code>, a number
+or <code><a href="https://rdrr.io/r/grid/unit.html" class="external-link">grid::unit()</a></code>, or a string. <code>label_style</code> lists take any <code><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">grid::gpar()</a></code>
+parameters, and <code>NULL</code> unsets an option.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -138,7 +143,7 @@ available graphical parameters</p></div>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $plot$edge_style$fill</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "black"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $plot$edge_style$route</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
@@ -210,7 +215,7 @@ available graphical parameters</p></div>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $edge_style$fill</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "black"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $edge_style$route</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>

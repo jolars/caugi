@@ -61,7 +61,8 @@ The plot options are nested under the `plot` key:
   - `circle_size`: Radius of endpoint circles for partial edges in mm
     (default: `1.5`)
 
-  - `fill`: Arrow/line color (default: `"black"`)
+  - `fill`: Arrowhead fill color (default: `NULL`, which uses the edge
+    `col`, or `"black"` if `col` is unset)
 
   - `route`: Whether edges automatically bend around non-incident nodes
     they would otherwise cross (default: `TRUE`)
@@ -80,6 +81,13 @@ The plot options are nested under the `plot` key:
 Options set via `caugi_options()` serve as global defaults that can be
 overridden by arguments to
 [`plot.caugi()`](https://caugi.org/dev/reference/plot.caugi.md).
+
+Setting an option checks it: its name must be one of the defaults', and
+its value of the same kind as the default: a list, `TRUE` or `FALSE`, a
+number or [`grid::unit()`](https://rdrr.io/r/grid/unit.html), or a
+string. `label_style` lists take any
+[`grid::gpar()`](https://rdrr.io/r/grid/gpar.html) parameters, and
+`NULL` unsets an option.
 
 ## See also
 
@@ -119,7 +127,7 @@ caugi_options()
 #> [1] 1.5
 #> 
 #> $plot$edge_style$fill
-#> [1] "black"
+#> NULL
 #> 
 #> $plot$edge_style$route
 #> [1] TRUE
@@ -191,7 +199,7 @@ caugi_options("plot")
 #> [1] 1.5
 #> 
 #> $edge_style$fill
-#> [1] "black"
+#> NULL
 #> 
 #> $edge_style$route
 #> [1] TRUE

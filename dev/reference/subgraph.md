@@ -6,6 +6,9 @@ Get the induced subgraph
 
 ``` r
 subgraph(cg, nodes = NULL, index = NULL)
+
+# S3 method for class '`caugi::caugi`'
+x[i]
 ```
 
 ## Arguments
@@ -21,6 +24,14 @@ subgraph(cg, nodes = NULL, index = NULL)
 - index:
 
   A vector of node indexes.
+
+- x:
+
+  A `caugi` object.
+
+- i:
+
+  Node names or indices to keep: `x[i]` is `subgraph(x, i)`.
 
 ## Value
 
@@ -38,6 +49,7 @@ Other queries:
 [`edge_types()`](https://caugi.org/dev/reference/edge_types.md),
 [`edges()`](https://caugi.org/dev/reference/edges.md),
 [`exogenous()`](https://caugi.org/dev/reference/exogenous.md),
+[`has_edge()`](https://caugi.org/dev/reference/has_edge.md),
 [`is_acyclic()`](https://caugi.org/dev/reference/is_acyclic.md),
 [`is_admg()`](https://caugi.org/dev/reference/is_admg.md),
 [`is_ag()`](https://caugi.org/dev/reference/is_ag.md),
@@ -54,6 +66,7 @@ Other queries:
 [`is_visible_edge()`](https://caugi.org/dev/reference/is_visible_edge.md),
 [`m_separated()`](https://caugi.org/dev/reference/m_separated.md),
 [`markov_blanket()`](https://caugi.org/dev/reference/markov_blanket.md),
+[`markov_equivalent()`](https://caugi.org/dev/reference/markov_equivalent.md),
 [`neighbors()`](https://caugi.org/dev/reference/neighbors.md),
 [`nodes()`](https://caugi.org/dev/reference/nodes.md),
 [`parents()`](https://caugi.org/dev/reference/parents.md),
@@ -76,4 +89,9 @@ all(nodes(sub_cg) == nodes(cg2)) # TRUE
 #> [1] TRUE
 all(edges(sub_cg) == edges(cg2)) # TRUE
 #> [1] TRUE
+cg[c("B", "C")] # the same subgraph
+#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x58849ea934f0>
+#>   graph_class: DAG
+#>   nodes: B, C
+#>   edges: B-->C
 ```

@@ -131,6 +131,13 @@
 
         <dt>
 
+          <code><a href="has_edge.html">has_edge()</a></code>
+
+        </dt>
+        <dd>Are two nodes adjacent?</dd>
+
+        <dt>
+
           <code><a href="is_acyclic.html">is_acyclic()</a></code>
 
         </dt>
@@ -243,6 +250,13 @@
 
         <dt>
 
+          <code><a href="markov_equivalent.html">markov_equivalent()</a></code>
+
+        </dt>
+        <dd>Are two graphs Markov equivalent?</dd>
+
+        <dt>
+
           <code><a href="neighbors.html">neighbors()</a></code> <code><a href="neighbors.html">neighbours()</a></code>
 
         </dt>
@@ -285,7 +299,7 @@
 
         <dt>
 
-          <code><a href="subgraph.html">subgraph()</a></code>
+          <code><a href="subgraph.html">subgraph()</a></code> <code><a href="subgraph.html">`[`(<i>&lt;caugi::caugi&gt;</i>)</a></code>
 
         </dt>
         <dd>Get the induced subgraph</dd>
@@ -320,6 +334,57 @@
         </dt>
         <dd>Manipulate nodes and edges of a <code>caugi</code></dd>
       </dl></div><div class="section level2">
+      <h2 id="background-knowledge">Background knowledge<a class="anchor" aria-label="anchor" href="#background-knowledge"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="is_knowledge.html">is_knowledge()</a></code>
+
+        </dt>
+        <dd>Is it background knowledge?</dd>
+
+        <dt>
+
+          <code><a href="knowledge.html">knowledge()</a></code>
+
+        </dt>
+        <dd>Background knowledge</dd>
+
+        <dt>
+
+          <code><a href="orient.html">orient()</a></code> <code><a href="orient.html">holds()</a></code>
+
+        </dt>
+        <dd>Apply and check background knowledge</dd>
+
+        <dt>
+
+          <code><a href="required.html">required()</a></code> <code><a href="required.html">forbidden()</a></code>
+
+        </dt>
+        <dd>Required and forbidden edges of background knowledge</dd>
+
+        <dt>
+
+          <code><a href="set_tiers.html">set_tiers()</a></code> <code><a href="set_tiers.html">set_exogenous()</a></code>
+
+        </dt>
+        <dd>Set the tiers or exogenous nodes of background knowledge</dd>
+
+        <dt>
+
+          <code><a href="tiers.html">tiers()</a></code>
+
+        </dt>
+        <dd>Tiers of background knowledge</dd>
+      </dl></div><div class="section level2">
       <h2 id="adjustment-and-d-separation">Adjustment and d-separation<a class="anchor" aria-label="anchor" href="#adjustment-and-d-separation"></a></h2>
 
 
@@ -338,17 +403,10 @@
 
         <dt>
 
-          <code><a href="all_adjustment_sets_admg.html">all_adjustment_sets_admg()</a></code>
+          <code><a href="all_adjustment_sets.html">all_adjustment_sets()</a></code>
 
         </dt>
-        <dd>Get all valid adjustment sets in an ADMG</dd>
-
-        <dt>
-
-          <code><a href="all_backdoor_sets.html">all_backdoor_sets()</a></code>
-
-        </dt>
-        <dd>Get all backdoor sets up to a certain size.</dd>
+        <dd>Get all valid adjustment sets up to a certain size</dd>
 
         <dt>
 
@@ -359,17 +417,10 @@
 
         <dt>
 
-          <code><a href="is_valid_adjustment_admg.html">is_valid_adjustment_admg()</a></code>
+          <code><a href="is_valid_adjustment.html">is_valid_adjustment()</a></code>
 
         </dt>
-        <dd>Is a set a valid adjustment set in an ADMG?</dd>
-
-        <dt>
-
-          <code><a href="is_valid_backdoor.html">is_valid_backdoor()</a></code>
-
-        </dt>
-        <dd>Is a backdoor set valid?</dd>
+        <dd>Is a set a valid adjustment set?</dd>
 
         <dt>
 
@@ -567,6 +618,20 @@
 
         <dt>
 
+          <code><a href="dag_to_cpdag.html">dag_to_cpdag()</a></code>
+
+        </dt>
+        <dd>Construct the CPDAG of a DAG</dd>
+
+        <dt>
+
+          <code><a href="dag_to_mpdag.html">dag_to_mpdag()</a></code>
+
+        </dt>
+        <dd>Construct the MPDAG of a DAG and background knowledge</dd>
+
+        <dt>
+
           <code><a href="dag_to_pag.html">dag_to_pag()</a></code>
 
         </dt>
@@ -591,7 +656,7 @@
           <code><a href="latent_project.html">latent_project()</a></code>
 
         </dt>
-        <dd>Project latent variables from a DAG to an ADMG</dd>
+        <dd>Project latent variables out of a DAG or an ADMG</dd>
 
         <dt>
 
@@ -820,48 +885,6 @@
 
         </dt>
         <dd>Compute Graph Layout</dd>
-
-        <dt>
-
-          <code><a href="caugi_layout_bipartite.html">caugi_layout_bipartite()</a></code>
-
-        </dt>
-        <dd>Bipartite Graph Layout</dd>
-
-        <dt>
-
-          <code><a href="caugi_layout_circle.html">caugi_layout_circle()</a></code>
-
-        </dt>
-        <dd>Circle Layout</dd>
-
-        <dt>
-
-          <code><a href="caugi_layout_fruchterman_reingold.html">caugi_layout_fruchterman_reingold()</a></code>
-
-        </dt>
-        <dd>Fruchterman-Reingold Force-Directed Layout</dd>
-
-        <dt>
-
-          <code><a href="caugi_layout_kamada_kawai.html">caugi_layout_kamada_kawai()</a></code>
-
-        </dt>
-        <dd>Kamada-Kawai Stress Minimization Layout</dd>
-
-        <dt>
-
-          <code><a href="caugi_layout_sugiyama.html">caugi_layout_sugiyama()</a></code>
-
-        </dt>
-        <dd>Sugiyama Hierarchical Layout</dd>
-
-        <dt>
-
-          <code><a href="caugi_layout_tiered.html">caugi_layout_tiered()</a></code>
-
-        </dt>
-        <dd>Tiered Graph Layout</dd>
 
         <dt>
 

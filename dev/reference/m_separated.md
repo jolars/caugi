@@ -41,7 +41,9 @@ m_separated(
 
 ## Value
 
-A logical value; `TRUE` if `X` and `Y` are m-separated given `Z`.
+A logical value; `TRUE` if `X` and `Y` are m-separated given `Z`. Nodes
+of `Z` are dropped from `X` and `Y` first, so `X` within `Z` gives
+`TRUE`, and `X` and `Y` sharing a node outside `Z` gives `FALSE`.
 
 ## See also
 
@@ -55,6 +57,7 @@ Other queries:
 [`edge_types()`](https://caugi.org/dev/reference/edge_types.md),
 [`edges()`](https://caugi.org/dev/reference/edges.md),
 [`exogenous()`](https://caugi.org/dev/reference/exogenous.md),
+[`has_edge()`](https://caugi.org/dev/reference/has_edge.md),
 [`is_acyclic()`](https://caugi.org/dev/reference/is_acyclic.md),
 [`is_admg()`](https://caugi.org/dev/reference/is_admg.md),
 [`is_ag()`](https://caugi.org/dev/reference/is_ag.md),
@@ -70,6 +73,7 @@ Other queries:
 [`is_ug()`](https://caugi.org/dev/reference/is_ug.md),
 [`is_visible_edge()`](https://caugi.org/dev/reference/is_visible_edge.md),
 [`markov_blanket()`](https://caugi.org/dev/reference/markov_blanket.md),
+[`markov_equivalent()`](https://caugi.org/dev/reference/markov_equivalent.md),
 [`neighbors()`](https://caugi.org/dev/reference/neighbors.md),
 [`nodes()`](https://caugi.org/dev/reference/nodes.md),
 [`parents()`](https://caugi.org/dev/reference/parents.md),
