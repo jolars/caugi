@@ -67,14 +67,14 @@ Other operations:
 ``` r
 dag <- caugi(U %-->% X, U %-->% Y, X %-->% Y, W %-->% X, class = "DAG")
 dag_to_pag(dag, latents = "U")
-#> <caugi object; 3 nodes, 3 edges; simple: TRUE; session=0x588494ec1c80>
+#> <caugi object; 3 nodes, 3 edges; simple: TRUE; session=0x5a605be63720>
 #>   graph_class: PAG
 #>   nodes: X, W, Y
 #>   edges: Wo-oY, Xo-oW, Xo-oY
 
 # Selection bias: conditioning on a common child.
 dag_to_pag(caugi(X %-->% S, Y %-->% S, class = "DAG"), selection = "S")
-#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x588497a011e0>
+#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x5a605474ba70>
 #>   graph_class: PAG
 #>   nodes: X, Y
 #>   edges: Xo-oY
