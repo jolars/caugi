@@ -61,14 +61,14 @@ Other operations:
 ``` r
 pag <- caugi(A %-->% B, C %o->% A, D %o->% A, class = "PAG")
 pag_to_mag(pag)
-#> <caugi object; 4 nodes, 3 edges; simple: TRUE; session=0x6387ff2ce620>
+#> <caugi object; 4 nodes, 3 edges; simple: TRUE; session=0x55ce84229320>
 #>   graph_class: AG
 #>   nodes: A, C, D, B
 #>   edges: A-->B, C-->A, D-->A
 
 # An all-circle graph is oriented into a DAG with no unshielded colliders.
 pag_to_mag(caugi(A %o-o% B, A %o-o% C, C %o-o% D, class = "PAG"))
-#> <caugi object; 4 nodes, 3 edges; simple: TRUE; session=0x638805b1c820>
+#> <caugi object; 4 nodes, 3 edges; simple: TRUE; session=0x55ce869d2fe0>
 #>   graph_class: AG
 #>   nodes: A, C, B, D
 #>   edges: A-->B, C-->A, D-->C
