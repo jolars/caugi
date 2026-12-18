@@ -49,7 +49,7 @@ Other operations:
 ``` r
 cg <- caugi(A %-->% B, class = "DAG")
 skeleton(cg) # A --- B
-#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x5557bf7a3ec0>
+#> <caugi object; 2 nodes, 1 edges; simple: TRUE; session=0x55e62eb9fb50>
 #>   graph_class: UG
 #>   nodes: A, B
 #>   edges: A---B
